@@ -1,1 +1,23 @@
+# Secrets (never upload these)
 .env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Databases
+*.db
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Windows / editors
+.DS_Store
+Thumbs.db
+.vscode/

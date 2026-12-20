@@ -20,7 +20,14 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="SabziBook AI")
 
-origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:8081",      # Expo web
+    "http://127.0.0.1:8081",
+    "http://localhost:19006",     # older Expo web port
+    "http://127.0.0.1:19006",
+]
 frontend_url = os.getenv("FRONTEND_URL")        # set this after deploying the frontend
 if frontend_url:
     origins.append(frontend_url.rstrip("/"))
