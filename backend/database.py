@@ -6,17 +6,14 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 load_dotenv()
 
-# Local development fallback
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "sqlite:///./sabzibook.db"
-)
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./sabzibook.db")
 
 # Normalize PostgreSQL URLs
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace(
         "postgres://", "postgresql://", 1
     )
+
 
 # SQLite-specific configuration
 connect_args = (
